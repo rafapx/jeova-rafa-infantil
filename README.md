@@ -18,10 +18,12 @@ O aplicativo infantil não tem mural, publicação de reflexões, comentários o
 
 Texto de origem: Jeova_Rafa_Infantil.pdf, fornecido pela organização. As 15 orações, títulos, referências e orientação foram preservados, com alterações apenas de disposição e espaços. Foram conferidos 46 blocos com extração independente do PDF. O PDF original não faz parte do repositório.
 
-Execute `npm run check` para validar sintaxe e os 12 testes de comportamento. `npm start` abre o servidor local na porta 4176. 
+Execute `npm run check` para validar sintaxe e os 14 testes de comportamento. `npm start` abre o servidor local na porta 4176. 
 
 ## Publicação
 
 Site estático compatível com GitHub Pages, sem dependências de produção. O cache offline desta versão é separado do adulto.
 
 As ilustrações complementares foram geradas para este projeto. A capa foi fornecida pela organização.
+
+A impressão do dia e do diário usa folha A4 decorada, nome e personagem escolhido. Cada dia começa em uma folha nova, e textos longos continuam nas páginas seguintes. Para preservar as cores, escolha impressão colorida; alguns navegadores exigem habilitar gráficos de plano de fundo. A opção Salvar como texto continua sem imagens.

@@ -1,3 +1,4 @@
+import {diaryDayHTML} from './diary-print.js';
 import {campaign} from './campaign.js';
 import {STORAGE_KEY,escapeHTML as esc,localDate,currentDay,statusOf,statusLabels,emptyEntry,paragraphHTML,validateBackup,readReferenceIndexes,toggleReference,setAllReferences} from './core.js';
 import {avatarHTML,journeyProgress,journeySummary,journeyPage,gemIcon} from './journey.js';
@@ -99,12 +100,12 @@ function render(){
   if(promptForName&&page==='inicio'){promptForName=false;editName();}
 }
 function showModal(title,body){modal.innerHTML=`<div class="modal-head"><h2 id="modal-title">${title}</h2><button class="icon-btn" data-action="close-modal" aria-label="Fechar">${icon('close')}</button></div>${body}`;modal.showModal();}
-function dayPrintHTML(n,includeNotes=false){const d=dayData(n),e=entry(n);return `<header><p>Jeová Rafá Infantil · O Senhor que nos cura</p><h1>${dateLabel(n)} de 2026 · Dia ${n}</h1><h2>${esc(d.title)}</h2></header><h2>Vamos orar!</h2>${paragraphHTML(d.body)}<h2>Na Bíblia para oração e proclamação</h2><p>${d.referencesList.map(r=>esc(r)).join('<br>')}</p>${includeNotes?`<h2>Meu registro do dia</h2><p>Referências lidas: ${referenceCount(n)} de ${referenceTexts(n).length} · Oração: ${e.prayed?'realizada':'não marcada'}</p>${e.requests?`<h3>Meus outros pedidos de oração</h3><div class="printed-text">${esc(e.requests)}</div>`:''}${e.reflection?`<h3>Deus falou comigo</h3><div class="printed-text">${esc(e.reflection)}</div>`:''}`:''}`;}
+function dayPrintHTML(n,includeNotes=false){return diaryDayHTML(dayData(n),entry(n),{name:state.name,avatar:state.avatar},includeNotes);}
 function closingPrintHTML(){return dayPrintHTML(15);}
-function printDocument(html){modal.close();$('#print-root').innerHTML=html;requestAnimationFrame(()=>window.print());}
+async function printDocument(html){modal.close();$('#print-root').innerHTML=html;await Promise.all(Array.from($('#print-root').querySelectorAll('img')).map(img=>img.decode().catch(()=>{})));await document.fonts.ready;requestAnimationFrame(()=>window.print());}
 function downloadText(html,name){const div=document.createElement('div');div.innerHTML=html;div.querySelectorAll('h1,h2,h3,p,header,article,section,.printed-text').forEach(el=>el.append(document.createTextNode('\n\n')));download(div.textContent.trim(),name,'text/plain;charset=utf-8');modal.close();}
 function download(content,name,type){const blob=new Blob([content],{type}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000);}
-function exportDay(n){showModal('Guardar este dia',`<p class="muted">Escolha o que deseja levar com você.</p><label class="consent"><input id="include-notes" type="checkbox"><span>Incluir meus pedidos, minha reflexão e minhas marcações pessoais.</span></label><div class="modal-actions"><button class="btn" id="print-confirm">${icon('print')}Imprimir / PDF</button><button class="btn secondary" id="text-confirm">${icon('download')}Salvar como texto</button></div><p class="muted" style="margin-top:15px;font-size:.85rem">Na tela de impressão, selecione uma impressora ou salve em PDF, se disponível no aparelho.</p>`);$('#print-confirm').onclick=()=>printDocument(dayPrintHTML(n,$('#include-notes').checked));$('#text-confirm').onclick=()=>downloadText(dayPrintHTML(n,$('#include-notes').checked),`jeova-rafa-infantil-dia-${n}.txt`);}
+function exportDay(n){showModal('Guardar este dia',`<p class="muted">Escolha o que deseja levar com você.</p><label class="consent"><input id="include-notes" type="checkbox"><span>Incluir meus pedidos, minha reflexão e minhas marcações pessoais.</span></label><div class="modal-actions"><button class="btn" id="print-confirm">${icon('print')}Imprimir / PDF</button><button class="btn secondary" id="text-confirm">${icon('download')}Salvar como texto</button></div><p class="muted" style="margin-top:15px;font-size:.85rem">A folha terá seu nome e personagem. Na impressão, escolha colorido ou salve em PDF. Se as cores de fundo não aparecerem, ative “Gráficos de plano de fundo”.</p>`);$('#print-confirm').onclick=()=>printDocument(dayPrintHTML(n,$('#include-notes').checked));$('#text-confirm').onclick=()=>downloadText(dayPrintHTML(n,$('#include-notes').checked),`jeova-rafa-infantil-dia-${n}.txt`);}
 function backup(){download(JSON.stringify({format:'jeova-rafa-infantil-v1',savedAt:new Date().toISOString(),profile:{name:state.name,avatar:state.avatar},entries:state.entries},null,2),`jeova-rafa-infantil-meu-diario-${localDate()}.json`,'application/json');toast('Cópia do diário preparada. Guarde o arquivo em um local pessoal.');}
 document.addEventListener('click',async event=>{
   if(event.target.closest('.skip')){event.preventDefault();$('#main')?.focus();return;}
@@ -119,7 +120,7 @@ document.addEventListener('click',async event=>{
     case 'print-day':exportDay(n);break;
     case 'backup':backup();break;
     case 'restore':$('#restore-file')?.click();break;
-    case 'print-journal':{const days=campaign.days.filter(d=>{const e=entry(d.day);return e.requests||e.reflection||e.read||e.prayed||referenceCount(d.day)>0;});if(!days.length)return toast('Seu diário ainda não tem registros.');printDocument(`<h1>Meu diário · Jeová Rafá Infantil</h1>`+days.map(d=>`<article>${dayPrintHTML(d.day,true)}</article>`).join(''));break;}
+    case 'print-journal':{const days=campaign.days.filter(d=>{const e=entry(d.day);return e.requests||e.reflection||e.read||e.prayed||referenceCount(d.day)>0;});if(!days.length)return toast('Seu diário ainda não tem registros.');printDocument(days.map(d=>dayPrintHTML(d.day,true)).join(''));break;}
     case 'print-closing':printDocument(closingPrintHTML());break;
     case 'install':if(installPrompt){await installPrompt.prompt();installPrompt=null;if(route().page==='inicio')home();}break;
   }

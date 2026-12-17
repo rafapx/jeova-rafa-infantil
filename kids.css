@@ -114,3 +114,32 @@
   .reward-gem{display:grid;place-items:center;width:105px;height:105px;border-radius:50%;background:#fff1b8;color:#d2a124}.reward-gem>.gem-icon{width:73px;height:73px}
   @media(max-width:760px){.journey-summary{padding:22px 18px;grid-template-columns:65px 1fr;gap:12px}.journey-mini-avatar .kid-avatar{width:63px;height:84px}.journey-summary h2{font-size:1.4rem}.journey-summary .btn{width:100%}.day-illustration img{height:170px}.summit-friends{height:185px}.stair-step a{padding:13px 12px;gap:9px}.stair-step strong{font-size:1rem}.stair-step small{font-size:.8rem}.stairway{gap:22px}.bottom-nav a{min-width:55px;font-size:.7rem}.bottom-nav{padding-left:4px;padding-right:4px}.avatar-option .kid-avatar{width:90px;height:120px}}
 }
+
+@layer print {
+ @media print {
+  #print-root{font-family:"Trebuchet MS",Arial,sans-serif;color:#263d31;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #print-root .diary-sheet{border:1.5pt solid #c5a554;border-radius:14pt;padding:17pt 20pt;margin:0;break-before:page;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  #print-root .diary-sheet:first-child{break-before:auto}
+  #print-root .diary-print-header{display:flex;align-items:center;justify-content:space-between;gap:12pt;border-bottom:2pt solid #cfb464;padding:0 0 12pt;margin:0 0 14pt;break-inside:avoid}
+  #print-root .diary-brand{font-size:9pt;color:#496f51;margin:0 0 7pt}
+  #print-root h1{font-family:Georgia,serif;font-size:24pt;color:#286044;margin:0 0 8pt;line-height:1.2}
+  #print-root .diary-owner{font-size:16pt;font-weight:bold;color:#805d21;margin:0 0 7pt;overflow-wrap:anywhere}
+  #print-root .diary-date{font-size:10pt;color:#526653;margin:0}
+  #print-root .diary-character{display:block;position:relative;overflow:hidden;flex:0 0 68pt;width:68pt;height:91pt}
+  #print-root .diary-character img{position:absolute;display:block;max-width:none;width:136pt;height:91pt;left:0;top:0}
+  #print-root .diary-character.diary-girl img{left:-68pt}
+  #print-root .diary-theme{font-size:17pt;color:#286044;margin:10pt 0 14pt}
+  #print-root section{border:0;border-radius:8pt;padding:10pt 12pt;margin:0 0 12pt}
+  #print-root .diary-prayer{background:#f4f8ed;border-left:3pt solid #8fac6d}
+  #print-root .diary-bible{background:#eef6fa;border-left:3pt solid #88b3c3}
+  #print-root h3{font-size:12pt;color:#315b40;margin:0 0 7pt}
+  #print-root p,#print-root .printed-text{font-size:11pt;line-height:1.7;overflow-wrap:anywhere}
+  #print-root section p:last-child{margin-bottom:0}
+  #print-root .diary-participation{font-size:9pt;color:#55624c;padding:2pt 0 8pt}
+  #print-root .diary-note{border:1pt solid #d9c892;border-left:3pt solid #d3b456;background:#fffdf5}
+  #print-root .diary-note:nth-last-of-type(1){border-color:#d6c4e1;border-left-color:#b49ac7;background:#fcf8ff}
+  #print-root .diary-writing-lines{height:56pt;background:repeating-linear-gradient(to bottom,transparent 0,transparent 17pt,#c8d3c2 17pt,#c8d3c2 18pt);border-bottom:1pt solid #c8d3c2}
+  #print-root .diary-print-footer{font-size:8pt;text-align:center;color:#617254;border-top:1pt solid #c5a554;padding-top:9pt;margin-top:13pt;break-inside:avoid}
+  @page{size:A4;margin:13mm}
+ }
+}

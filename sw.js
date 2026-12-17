@@ -1,5 +1,5 @@
-const CACHE='jeova-rafa-infantil-v4';
-const FILES=['./','./index.html','./style.css','./kids.css','./app.js','./journey.js','./core.js','./campaign.js','./manifest.webmanifest','./assets/capa.png','./assets/personagens-v2.png','./assets/criancas-orando.png','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
+const CACHE='jeova-rafa-infantil-v5';
+const FILES=['./','./index.html','./style.css','./kids.css','./app.js','./journey.js','./core.js','./campaign.js','./manifest.webmanifest','./assets/capa.png','./assets/personagens-v2.png','./assets/criancas-orando.png','./assets/icon-v2-32.png','./assets/icon-v2-180.png','./assets/icon-v2.svg','./assets/icon-v2-192.png','./assets/icon-v2-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('jeova-rafa-infantil-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{

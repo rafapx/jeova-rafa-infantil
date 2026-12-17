@@ -70,7 +70,7 @@
 }
 
 @layer components {
-  .kid-avatar{display:inline-block;width:90px;height:120px;background-image:url('./assets/personagens.png');background-repeat:no-repeat;background-size:200% 100%;vertical-align:middle;flex-shrink:0}
+  .kid-avatar{display:inline-block;width:90px;height:120px;background-image:url('./assets/personagens-v2.png');background-repeat:no-repeat;background-size:200% 100%;vertical-align:middle;flex-shrink:0}
   .avatar-boy{background-position:left center}.avatar-girl{background-position:right center}
   .placeholder-avatar{background:none;width:80px;height:100px;display:inline-grid;place-items:center;font-size:3.3rem;color:#d3952f}
   .avatar-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;border:0;padding:0;margin:20px 0 14px;min-width:0}

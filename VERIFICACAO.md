@@ -5,4 +5,4 @@
 - Navegação conferida: capa → entrada → nome/personagem → primeiro dia → leitura e oração → conquista → escadinha.
 - Após recarregar: capa exibida; nome, personagem e uma pedrinha preservados.
 - Mural real: leitura pública, publicação, comentário, autoria protegida, permissões de exclusão e limpeza dos registros técnicos verificadas.
-- A captura visual final no navegador apresentou falha da ferramenta; a verificação funcional pelo estado acessível foi concluída.
+- Conferência visual final concluída no site publicado com tela de celular de 390 × 844: capa com botão visível, seleção de personagem, ilustração do dia e degraus. Mural vazio carregou corretamente e recarregar retornou à capa.

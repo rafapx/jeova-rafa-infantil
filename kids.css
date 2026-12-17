@@ -143,3 +143,5 @@
   @page{size:A4;margin:13mm}
  }
 }
+
+@layer components{.diary-pdf-preview{margin:18px 0;border:2px solid #d9c283;border-radius:12px;overflow:hidden;background:#eff4e9}.diary-pdf-preview iframe{display:block;border:0;width:100%;height:55vh;min-height:270px}#modal:has(.diary-pdf-preview){max-width:780px}}

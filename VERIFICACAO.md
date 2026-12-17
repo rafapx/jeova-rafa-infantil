@@ -9,3 +9,7 @@
 
 - Impressão personalizada: testes de preservação integral da oração e anotações, nome escapado, seleção de personagem e exclusão de notas quando não solicitadas.
 - Botão de impressão conferido no navegador: abriu a interface de impressão. A prévia do Chrome ficou carregando durante a conferência; a paginação visual final não pôde ser confirmada nesta sessão.
+
+- Correção: PDF colorido gerado diretamente com jsPDF local. Prévia real conferida no aplicativo, com nome, personagem e decoração.
+- Exemplo de uma página renderizado e inspecionado; teste de 25.000 caracteres com 11 páginas preservou integralmente o texto e os acentos, verificados por extração independente.
+- Identificadores de versão dos arquivos atualizados para evitar mistura com a impressão antiga.

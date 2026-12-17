@@ -1,4 +1,5 @@
-import {diaryDayHTML} from './diary-print.js';
+import {createDiaryPDF,loadPDFLibrary,recordsFromPrintHTML} from './diary-pdf.js';
+import {diaryDayHTML} from './diary-print.js?v=8';
 import {campaign} from './campaign.js';
 import {STORAGE_KEY,escapeHTML as esc,localDate,currentDay,statusOf,statusLabels,emptyEntry,paragraphHTML,validateBackup,readReferenceIndexes,toggleReference,setAllReferences} from './core.js';
 import {avatarHTML,journeyProgress,journeySummary,journeyPage,gemIcon} from './journey.js';
@@ -102,10 +103,21 @@ function render(){
 function showModal(title,body){modal.innerHTML=`<div class="modal-head"><h2 id="modal-title">${title}</h2><button class="icon-btn" data-action="close-modal" aria-label="Fechar">${icon('close')}</button></div>${body}`;modal.showModal();}
 function dayPrintHTML(n,includeNotes=false){return diaryDayHTML(dayData(n),entry(n),{name:state.name,avatar:state.avatar},includeNotes);}
 function closingPrintHTML(){return dayPrintHTML(15);}
-async function printDocument(html){modal.close();$('#print-root').innerHTML=html;await Promise.all(Array.from($('#print-root').querySelectorAll('img')).map(img=>img.decode().catch(()=>{})));await document.fonts.ready;requestAnimationFrame(()=>window.print());}
+let diaryPDFURL;
+async function printDocument(html){
+ showModal('Preparando sua folha colorida', '<p>Estamos colocando o personagem e suas anotações no PDF. Seus registros continuam privados.</p>');
+ try{
+  const PDF=await loadPDFLibrary();
+  let avatarData=null;
+  if(['boy','girl'].includes(state.avatar)){const response=await fetch('./assets/personagens-v2.png');if(!response.ok)throw new Error('Não foi possível carregar seu personagem. Tente novamente.');avatarData=new Uint8Array(await response.arrayBuffer());}
+  const doc=createDiaryPDF(PDF,recordsFromPrintHTML(html),{name:state.name,avatar:state.avatar},avatarData);
+  if(diaryPDFURL)URL.revokeObjectURL(diaryPDFURL);diaryPDFURL=URL.createObjectURL(doc.output('blob'));
+  showModal('Seu diário colorido está pronto',`<p>O PDF já inclui as cores, a decoração e seu personagem. Salve o arquivo para guardar ou imprimir.</p><div class="diary-pdf-preview"><iframe title="Prévia do diário colorido" src="${diaryPDFURL}"></iframe></div><div class="modal-actions"><a class="btn gold" href="${diaryPDFURL}" download="jeova-rafa-infantil-diario-colorido.pdf">Baixar PDF colorido</a><a class="btn secondary" href="${diaryPDFURL}" target="_blank" rel="noopener">Abrir PDF para imprimir</a></div><p class="muted" style="margin-top:15px;font-size:.9rem">Se a prévia não aparecer no celular, toque em “Baixar PDF colorido”. Na impressora, selecione A4, orientação vertical e “Colorido”.</p>`);
+ }catch(error){showModal('Não foi possível preparar o PDF',`<p>${esc(error.message)}</p><button class="btn" data-action="close-modal">Voltar ao diário</button>`);}
+}
 function downloadText(html,name){const div=document.createElement('div');div.innerHTML=html;div.querySelectorAll('h1,h2,h3,p,header,article,section,.printed-text').forEach(el=>el.append(document.createTextNode('\n\n')));download(div.textContent.trim(),name,'text/plain;charset=utf-8');modal.close();}
 function download(content,name,type){const blob=new Blob([content],{type}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000);}
-function exportDay(n){showModal('Guardar este dia',`<p class="muted">Escolha o que deseja levar com você.</p><label class="consent"><input id="include-notes" type="checkbox"><span>Incluir meus pedidos, minha reflexão e minhas marcações pessoais.</span></label><div class="modal-actions"><button class="btn" id="print-confirm">${icon('print')}Imprimir / PDF</button><button class="btn secondary" id="text-confirm">${icon('download')}Salvar como texto</button></div><p class="muted" style="margin-top:15px;font-size:.85rem">A folha terá seu nome e personagem. Na impressão, escolha colorido ou salve em PDF. Se as cores de fundo não aparecerem, ative “Gráficos de plano de fundo”.</p>`);$('#print-confirm').onclick=()=>printDocument(dayPrintHTML(n,$('#include-notes').checked));$('#text-confirm').onclick=()=>downloadText(dayPrintHTML(n,$('#include-notes').checked),`jeova-rafa-infantil-dia-${n}.txt`);}
+function exportDay(n){showModal('Guardar este dia',`<p class="muted">Escolha o que deseja levar com você.</p><label class="consent"><input id="include-notes" type="checkbox"><span>Incluir meus pedidos, minha reflexão e minhas marcações pessoais.</span></label><div class="modal-actions"><button class="btn" id="print-confirm">${icon('print')}Imprimir / PDF</button><button class="btn secondary" id="text-confirm">${icon('download')}Salvar como texto</button></div><p class="muted" style="margin-top:15px;font-size:.85rem">A folha terá seu nome e personagem. Na impressão, escolha colorido ou salve em PDF. As cores e a decoração já fazem parte do arquivo PDF.</p>`);$('#print-confirm').onclick=()=>printDocument(dayPrintHTML(n,$('#include-notes').checked));$('#text-confirm').onclick=()=>downloadText(dayPrintHTML(n,$('#include-notes').checked),`jeova-rafa-infantil-dia-${n}.txt`);}
 function backup(){download(JSON.stringify({format:'jeova-rafa-infantil-v1',savedAt:new Date().toISOString(),profile:{name:state.name,avatar:state.avatar},entries:state.entries},null,2),`jeova-rafa-infantil-meu-diario-${localDate()}.json`,'application/json');toast('Cópia do diário preparada. Guarde o arquivo em um local pessoal.');}
 document.addEventListener('click',async event=>{
   if(event.target.closest('.skip')){event.preventDefault();$('#main')?.focus();return;}

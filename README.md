@@ -26,4 +26,4 @@ Site estático compatível com GitHub Pages, sem dependências de produção. O 
 
 As ilustrações complementares foram geradas para este projeto. A capa foi fornecida pela organização.
 
-A impressão do dia e do diário usa folha A4 decorada, nome e personagem escolhido. Cada dia começa em uma folha nova, e textos longos continuam nas páginas seguintes. Para preservar as cores, escolha impressão colorida; alguns navegadores exigem habilitar gráficos de plano de fundo. A opção Salvar como texto continua sem imagens.
+A impressão do dia e do diário usa folha A4 decorada, nome e personagem escolhido. Cada dia começa em uma folha nova, e textos longos continuam nas páginas seguintes. O PDF é gerado localmente com cores e ilustrações incorporadas, independente da configuração de fundos do navegador. O aplicativo exibe uma prévia e permite baixar o PDF ou abri-lo para impressão. No papel, selecione Colorido na impressora. A opção Salvar como texto continua sem imagens.

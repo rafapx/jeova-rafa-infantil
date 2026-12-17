@@ -12,16 +12,16 @@ Cada dia tem o pedido de oração original, referências bíblicas que podem ser
 
 Nome, personagem, marcações e anotações privadas ficam neste aparelho. Fechar e abrir o aplicativo conserva os dados, mas limpar os dados do navegador ou trocar de aparelho exige restaurar uma cópia do diário. A opção de cópia está na Ajuda. O aplicativo sempre abre pela capa.
 
-Só uma reflexão escolhida para compartilhar é enviada ao mural infantil. Comentários também são públicos. A autoria aparece no mural; as exportações do mural usam identificadores sem nomes. As tabelas `kids_reflections` e `kids_comments` são exclusivas desta versão. A autenticação anônima acontece automaticamente ao publicar. Não use chaves secretas no frontend.
+O aplicativo infantil não tem mural, publicação de reflexões, comentários ou conexão com o Supabase. Os registros são privados e ficam neste navegador. O diário pode ser exportado ou impresso pela própria pessoa.
 
 ## Conteúdo e validação
 
 Texto de origem: Jeova_Rafa_Infantil.pdf, fornecido pela organização. As 15 orações, títulos, referências e orientação foram preservados, com alterações apenas de disposição e espaços. Foram conferidos 46 blocos com extração independente do PDF. O PDF original não faz parte do repositório.
 
-Execute `npm run check` para validar sintaxe e os 15 testes de comportamento. `npm start` abre o servidor local na porta 4176. O mural foi verificado com publicações técnicas temporárias, removidas ao final.
+Execute `npm run check` para validar sintaxe e os 12 testes de comportamento. `npm start` abre o servidor local na porta 4176. 
 
 ## Publicação
 
-Site estático compatível com GitHub Pages, sem dependências de produção. O cache offline desta versão é separado do adulto. O SQL em `supabase-setup.sql` documenta a estrutura já aplicada; não execute novamente sem revisar o estado do banco.
+Site estático compatível com GitHub Pages, sem dependências de produção. O cache offline desta versão é separado do adulto.
 
 As ilustrações complementares foram geradas para este projeto. A capa foi fornecida pela organização.

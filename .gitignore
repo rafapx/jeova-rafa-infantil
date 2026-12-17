@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+jeova-rafa-meu-diario-*.json
+.DS_Store
+Thumbs.db
+
+# Documento original mantido somente no pacote local.
+material-original.pdf
